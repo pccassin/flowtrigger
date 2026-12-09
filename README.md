@@ -1,31 +1,31 @@
-# Flow Trigger Website
+# Flow Trigger website
 
-Landing page for Flow Trigger Chrome Extension - One-click workflow automation.
+Landing page and privacy policy for the [Flow Trigger](https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe)
+Chrome extension: one-click webhook triggers from the browser toolbar.
 
-## Live Site
+Live site: https://pccassin.github.io/flowtrigger/
 
-Visit: https://pccassin.github.io/flowtrigger/
+> The extension's source code is **not** in this repository.
 
-## Setup Instructions
+## Structure
 
-This site has been automatically generated and is ready to deploy to GitHub Pages.
+| File | Purpose |
+| --- | --- |
+| `index.html`, `privacypolicy.html`, `404.html` | Pages |
+| `styles.css`, `site.js` | Shared styles and the small script (kept external so the CSP can forbid inline code) |
+| `favicon.svg`, `og-image.png` | Icons / social preview |
+| `robots.txt`, `sitemap.xml` | SEO |
 
-### Deploy to GitHub
+## Develop
+
+Static site, no build step:
 
 ```bash
-git remote add origin https://github.com/pccassin/flowtrigger.git
-git add .
-git commit -m "Initial commit"
-git push -u origin main
+python3 -m http.server 8080
 ```
 
-### Enable GitHub Pages
+Then open http://localhost:8080. CI (`.github/workflows/checks.yml`) validates the HTML on every PR.
 
-1. Go to repository Settings
-2. Scroll to "Pages" section
-3. Source: Deploy from a branch
-4. Branch: main
-5. Folder: / (root)
-6. Save
+## Deploy
 
-Your site will be available at: https://pccassin.github.io/flowtrigger/
+GitHub Pages, branch `main`, folder `/`.

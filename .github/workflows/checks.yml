@@ -1,0 +1,12 @@
+name: checks
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate HTML
+        run: |
+          npx --yes html-validate@9 index.html privacypolicy.html 404.html
