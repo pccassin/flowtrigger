@@ -6,7 +6,7 @@
     <title>Flow Trigger - One-Click Workflow Automation</title>
     <meta
       name="description"
-      content="Trigger workflows with one click from Chrome. The fastest way to execute automation directly from your browser."
+      content="Run webhook workflows from the Chrome toolbar. Save a trigger once, press it whenever you need it."
     />
     <meta
       property="og:title"
@@ -14,7 +14,7 @@
     />
     <meta
       property="og:description"
-      content="Trigger workflows with one click from Chrome. The fastest way to execute automation directly from your browser."
+      content="Run webhook workflows from the Chrome toolbar. Save a trigger once, press it whenever you need it."
     />
     <meta
       property="og:image"
@@ -31,23 +31,40 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Flow Trigger" />
-    <meta property="og:image:alt" content="Flow Trigger Chrome extension: trigger webhooks in one click" />
-    <meta name="twitter:image" content="https://pccassin.github.io/flowtrigger/og-image.png" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flow Trigger","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://pccassin.github.io/flowtrigger/"}</script>
+    <meta
+      property="og:image:alt"
+      content="Flow Trigger Chrome extension: trigger webhooks in one click"
+    />
+    <meta
+      name="twitter:image"
+      content="https://pccassin.github.io/flowtrigger/og-image.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Flow Trigger",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://pccassin.github.io/flowtrigger/"
+      }
+    </script>
     <link rel="stylesheet" href="styles.css" />
+    <script src="site.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <!-- Header -->
+
     <header>
-      <nav class="container">
-        <div class="logo">
+      <nav class="container" aria-label="Main">
+        <a class="logo" href="#main">
           <span aria-hidden="true">🔄</span>
           <span>Flow Trigger</span>
-        </div>
+        </a>
         <ul class="nav-links">
           <li><a href="#features">Features</a></li>
-          <li><a href="#how-it-works">How it Works</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
           <li><a href="#download">Download</a></li>
           <li><a href="#support">Support</a></li>
         </ul>
@@ -55,175 +72,180 @@
     </header>
 
     <main id="main">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container">
-        <h1>Trigger Workflows in One Click</h1>
-        <p>
-          The fastest way to execute your automation workflows directly from
-          Chrome. Save time, increase productivity.
-        </p>
-        <div class="cta-buttons">
-          <a href="https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe" class="btn btn-primary">
-            <span aria-hidden="true">🚀</span>
-            Add to Chrome - it's free
-          </a>
-          <a href="#features" class="btn btn-secondary"> Learn More </a>
-        </div>
-      </div>
-    </section>
+      <!-- Hero: thesis + live demo -->
+      <section class="hero hero--split">
+        <div class="container hero-grid">
+          <div>
+            <h1>Trigger workflows in one click</h1>
+            <p>
+              Skip the dashboard. Save a webhook once, then run it from the
+              Chrome toolbar while you stay on the tab you're on.
+            </p>
+            <div class="cta-buttons">
+              <a
+                href="https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe"
+                class="btn btn-primary"
+              >
+                <span aria-hidden="true">🚀</span>
+                Add to Chrome, it's free
+              </a>
+              <a href="#features" class="btn btn-secondary">See what it does</a>
+            </div>
+          </div>
 
-    <!-- Extension Preview -->
-    <section class="preview-section">
-      <div class="container">
-        <div class="preview-container">
-          <div class="preview-image">
-            <div class="extension-mockup" role="img" aria-label="Flow Trigger popup listing three triggers: Deploy Production (POST), Generate Report (GET) and Send Newsletter (POST)">
+          <div class="demo">
+            <div class="extension-mockup">
               <div class="extension-header">
                 <div class="extension-title">Triggers</div>
                 <span aria-hidden="true">⚙️</span>
               </div>
               <div class="trigger-list">
-                <div class="trigger-btn">
-                  <div class="trigger-icon" aria-hidden="true">🚀</div>
-                  <div class="trigger-info">
-                    <div class="trigger-name">Deploy Production</div>
-                    <div class="trigger-method">POST</div>
-                  </div>
-                </div>
-                <div class="trigger-btn">
-                  <div class="trigger-icon" aria-hidden="true">📊</div>
-                  <div class="trigger-info">
-                    <div class="trigger-name">Generate Report</div>
-                    <div class="trigger-method">GET</div>
-                  </div>
-                </div>
-                <div class="trigger-btn">
-                  <div class="trigger-icon" aria-hidden="true">✉️</div>
-                  <div class="trigger-info">
-                    <div class="trigger-name">Send Newsletter</div>
-                    <div class="trigger-method">POST</div>
-                  </div>
-                </div>
+                <button class="trigger-btn" type="button" data-demo="Deploy Production|POST">
+                  <span class="trigger-icon" aria-hidden="true">🚀</span>
+                  <span class="trigger-info">
+                    <span class="trigger-name">Deploy Production</span><br />
+                    <span class="trigger-method">POST</span>
+                  </span>
+                </button>
+                <button class="trigger-btn" type="button" data-demo="Generate Report|GET">
+                  <span class="trigger-icon" aria-hidden="true">📊</span>
+                  <span class="trigger-info">
+                    <span class="trigger-name">Generate Report</span><br />
+                    <span class="trigger-method">GET</span>
+                  </span>
+                </button>
+                <button class="trigger-btn" type="button" data-demo="Send Newsletter|POST">
+                  <span class="trigger-icon" aria-hidden="true">✉️</span>
+                  <span class="trigger-info">
+                    <span class="trigger-name">Send Newsletter</span><br />
+                    <span class="trigger-method">POST</span>
+                  </span>
+                </button>
               </div>
             </div>
-          </div>
-          <div class="preview-content">
-            <h2>Your Workflows, Instantly Accessible</h2>
-            <p>
-              Stop navigating through complex dashboards. With Flow Trigger,
-              your most important automation workflows are just one click away
-              in your browser toolbar.
-            </p>
-            <p>
-              Perfect for developers, automation enthusiasts, and anyone who
-              wants to streamline their workflow execution.
+            <p class="demo-status" role="status" aria-live="polite">
+              Try it: press a trigger. This is a demo, nothing is sent.
             </p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Features -->
-    <section class="features" id="features">
-      <div class="container">
-        <h2>Why Choose Flow Trigger?</h2>
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">⚡</div>
-            <h3>Lightning Fast</h3>
-            <p>
-              Trigger your workflows instantly without leaving your current tab.
-              No more context switching.
-            </p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🔐</div>
-            <h3>Private by Design</h3>
-            <p>
-              Your triggers are stored in your Chrome profile (and synced by
-              Chrome if you enable sync). We run no servers and collect no
-              analytics.
-            </p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🎨</div>
-            <h3>Customizable</h3>
-            <p>
-              Add custom icons, organize your workflows, and configure each
-              trigger exactly how you need it.
-            </p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🛠️</div>
-            <h3>Multiple Methods</h3>
-            <p>
-              Support for GET, POST, PUT, DELETE, and PATCH requests with custom
-              data payloads.
-            </p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">📡</div>
-            <h3>Any Webhook</h3>
-            <p>Works with n8n, Make, Zapier or any HTTP endpoint. Configure once, trigger anytime.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">✨</div>
-            <h3>Clean Interface</h3>
-            <p>
-              A compact popup that lists your triggers and runs them with one click.
-            </p>
+      <!-- Thesis, in plain words -->
+      <section class="section section--white">
+        <div class="container statement rv">
+          <h2>Your workflows are already built. Run them faster.</h2>
+          <p>
+            Opening a dashboard, logging in and hunting for the right workflow
+            takes longer than the workflow itself.
+          </p>
+          <p>
+            Save each one as a trigger with its own name and icon. Deploy a
+            build, refresh a report or send a newsletter, each from a single
+            button.
+          </p>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <h2 class="rv">What you get</h2>
+          <div class="features-grid">
+            <div class="feature-card rv">
+              <div class="feature-icon" aria-hidden="true">⚡</div>
+              <h3>Runs from the popup</h3>
+              <p>
+                Press a trigger and carry on. You never leave the page you are
+                working on.
+              </p>
+            </div>
+            <div class="feature-card rv">
+              <div class="feature-icon" aria-hidden="true">🔐</div>
+              <h3>No servers on our side</h3>
+              <p>
+                Triggers live in your Chrome profile, and requests go only to
+                the URLs you add. Details are in the
+                <a href="./privacypolicy.html">privacy policy</a>.
+              </p>
+            </div>
+            <div class="feature-card rv">
+              <div class="feature-icon" aria-hidden="true">🎨</div>
+              <h3>Yours to arrange</h3>
+              <p>
+                Give each trigger a name and an emoji icon, then set its URL,
+                method and payload.
+              </p>
+            </div>
+            <div class="feature-card rv">
+              <div class="feature-icon" aria-hidden="true">🛠️</div>
+              <h3>Every HTTP method</h3>
+              <p>
+                GET, POST, PUT, PATCH or DELETE, with a JSON or field-based
+                body.
+              </p>
+            </div>
+            <div class="feature-card rv">
+              <div class="feature-icon" aria-hidden="true">📡</div>
+              <h3>Any webhook</h3>
+              <p>
+                Paste a URL from any tool that offers a webhook. Set it up once,
+                then just press.
+              </p>
+            </div>
+            <div class="feature-card rv">
+              <div class="feature-icon" aria-hidden="true">🔄</div>
+              <h3>Follows your profile</h3>
+              <p>
+                With Chrome Sync on, your triggers show up in every browser
+                where you sign in.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- How it Works -->
-    <section class="how-it-works" id="how-it-works">
-      <div class="container">
-        <h2>How It Works</h2>
-        <div class="steps">
-          <div class="step">
-            <div class="step-number">1</div>
-            <h3>Install Extension</h3>
-            <p>
-              Add Flow Trigger to Chrome with one click from the Chrome Web
-              Store.
-            </p>
-          </div>
-          <div class="step">
-            <div class="step-number">2</div>
-            <h3>Add Your Workflows</h3>
-            <p>Configure your webhook URLs and customize each trigger.</p>
-          </div>
-          <div class="step">
-            <div class="step-number">3</div>
-            <h3>Click to Trigger</h3>
-            <p>Execute any workflow instantly from your browser toolbar.</p>
+      <!-- How it works -->
+      <section class="section section--white" id="how-it-works">
+        <div class="container">
+          <h2 class="rv">How it works</h2>
+          <div class="steps">
+            <div class="step rv">
+              <div class="step-number">1</div>
+              <h3>Install the extension</h3>
+              <p>Get it from the Chrome Web Store.</p>
+            </div>
+            <div class="step rv">
+              <div class="step-number">2</div>
+              <h3>Add your triggers</h3>
+              <p>Paste a webhook URL, pick a method, add a name and icon.</p>
+            </div>
+            <div class="step rv">
+              <div class="step-number">3</div>
+              <h3>Press a button</h3>
+              <p>Open the popup and press the trigger. Your workflow starts.</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Download CTA -->
-    <section class="hero" id="download">
-      <div class="container">
-        <h2>Ready to Supercharge Your Workflow?</h2>
-        <p>
-          Run your n8n, Make or Zapier webhooks straight from the Chrome toolbar. Free,
-          no account needed.
-        </p>
-        <div class="cta-buttons">
-           <a href="https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe" class="btn btn-primary">
-            <span aria-hidden="true">🚀</span>
-            Add to Chrome - it's free
-          </a>
+      <!-- Closing -->
+      <section class="hero" id="download">
+        <div class="container rv">
+          <h2>Stop opening dashboards. Run the workflow.</h2>
+          <p>Free on the Chrome Web Store.</p>
+          <div class="cta-buttons">
+            <a
+              href="https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe"
+              class="btn btn-primary"
+            >
+              <span aria-hidden="true">🚀</span>
+              Add to Chrome, it's free
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
-
+      </section>
     </main>
-    <!-- Footer -->
+
     <footer id="support">
       <div class="container">
         <div class="footer-content">
@@ -232,7 +254,7 @@
             <span>Flow Trigger</span>
           </div>
           <ul class="footer-links">
-            <li><a href="./privacypolicy.html">Privacy Policy</a></li>
+            <li><a href="./privacypolicy.html">Privacy policy</a></li>
             <li>
               <a href="mailto:pccassin@gmail.com">pccassin@gmail.com</a>
             </li>
@@ -241,6 +263,5 @@
         <p class="copyright">&copy; 2026 Flow Trigger. All rights reserved.</p>
       </div>
     </footer>
-    <script src="site.js" defer></script>
   </body>
 </html>
