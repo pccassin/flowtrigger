@@ -95,7 +95,7 @@
                 <span class="row-icon" aria-hidden="true">🚀</span>
                 <span>
                   <span class="row-name">Deploy production</span>
-                  <span class="row-sub"><span class="method">POST</span>n8n.example.com</span>
+                  <span class="row-sub"><span class="method">POST</span>hooks.example.com</span>
                 </span>
                 <span class="row-state" aria-hidden="true">▷</span>
               </button>
@@ -103,7 +103,7 @@
                 <span class="row-icon" aria-hidden="true">📊</span>
                 <span>
                   <span class="row-name">Send weekly report</span>
-                  <span class="row-sub"><span class="method method-get">GET</span>n8n.example.com</span>
+                  <span class="row-sub"><span class="method method-get">GET</span>hooks.example.com</span>
                 </span>
                 <span class="row-state" aria-hidden="true">▷</span>
               </button>
@@ -111,7 +111,7 @@
                 <span class="row-icon" aria-hidden="true">🔄</span>
                 <span>
                   <span class="row-name">Sync CRM</span>
-                  <span class="row-sub"><span class="method method-put">PUT</span>n8n.example.com</span>
+                  <span class="row-sub"><span class="method method-put">PUT</span>hooks.example.com</span>
                 </span>
                 <span class="row-state" aria-hidden="true">▷</span>
               </button>
@@ -198,14 +198,14 @@
               <dt>Trigger</dt>
               <dd>Build staging</dd>
               <dt>Request</dt>
-              <dd>POST https://n8n.example.com/webhook/build</dd>
+              <dd>POST https://hooks.example.com/webhook/build</dd>
               <dt>Status</dt>
               <dd>404 Not Found</dd>
             </dl>
             <pre>{ "message": "The requested webhook is not registered." }</pre>
             <figure class="report-ai">
               <figcaption>Explained by Chrome's AI</figcaption>
-              <p>No webhook is listening at this address, most likely because the workflow isn't active. Activate it in n8n and send again.</p>
+              <p>No webhook is listening at this address, most likely because it hasn't been turned on. Check the URL, turn the webhook on in the service that receives it and send again.</p>
             </figure>
           </div>
         </div>
@@ -217,7 +217,7 @@
           <dl class="facts">
             <div>
               <dt>Any webhook</dt>
-              <dd>Paste a URL from n8n or any other tool that offers a webhook.</dd>
+              <dd>Paste a URL from Zapier, Make, n8n, your own API or anything else that accepts a webhook.</dd>
             </div>
             <div>
               <dt>GET, POST, PUT, PATCH and DELETE</dt>
