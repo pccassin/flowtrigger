@@ -22,412 +22,27 @@
     />
     <meta property="og:url" content="https://pccassin.github.io/flowtrigger/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-          sans-serif;
-        line-height: 1.6;
-        color: #333;
-        background-color: #f8f9ff;
-      }
-
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-      }
-
-      /* Header */
-      header {
-        background-color: #fff;
-        padding: 20px 0;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-      }
-
-      nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .logo {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 24px;
-        font-weight: bold;
-        color: #667eea;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 30px;
-        list-style: none;
-      }
-
-      .nav-links a {
-        text-decoration: none;
-        color: #666;
-        transition: color 0.3s;
-      }
-
-      .nav-links a:hover {
-        color: #667eea;
-      }
-
-      /* Hero Section */
-      .hero {
-        padding: 80px 0;
-        text-align: center;
-        background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
-      }
-
-      .hero h1 {
-        font-size: 48px;
-        margin-bottom: 20px;
-        background: linear-gradient(135deg, #667eea, #764ba2);
-        -webkit-background-clip: text;
-        background-clip: text;
-        background-clip: text;
-        background-clip: text;
-        background-clip: text;
-        background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .hero p {
-        font-size: 20px;
-        color: #666;
-        margin-bottom: 40px;
-        max-width: 600px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .cta-buttons {
-        display: flex;
-        gap: 20px;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-
-      .btn {
-        padding: 15px 30px;
-        text-decoration: none;
-        border-radius: 50px;
-        font-weight: 600;
-        transition: all 0.3s;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .btn-primary {
-        background: linear-gradient(135deg, #667eea, #764ba2);
-        color: white;
-        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-      }
-
-      .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
-      }
-
-      .btn-secondary {
-        background-color: white;
-        color: #667eea;
-        border: 2px solid #667eea;
-      }
-
-      .btn-secondary:hover {
-        background-color: #667eea;
-        color: white;
-      }
-
-      /* Extension Preview */
-      .preview-section {
-        padding: 80px 0;
-        background-color: white;
-      }
-
-      .preview-container {
-        display: flex;
-        align-items: center;
-        gap: 60px;
-        flex-wrap: wrap;
-      }
-
-      .preview-image {
-        flex: 1;
-        min-width: 300px;
-      }
-
-      .preview-image img {
-        width: 100%;
-        max-width: 500px;
-        border-radius: 15px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
-      }
-
-      .preview-content {
-        flex: 1;
-        min-width: 300px;
-      }
-
-      .preview-content h2 {
-        font-size: 36px;
-        margin-bottom: 20px;
-        color: #333;
-      }
-
-      .preview-content p {
-        font-size: 18px;
-        color: #666;
-        margin-bottom: 30px;
-      }
-
-      /* Features */
-      .features {
-        padding: 80px 0;
-        background-color: #f8f9ff;
-      }
-
-      .features h2 {
-        text-align: center;
-        font-size: 36px;
-        margin-bottom: 60px;
-      }
-
-      .features-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 40px;
-      }
-
-      .feature-card {
-        background-color: white;
-        padding: 40px;
-        border-radius: 15px;
-        text-align: center;
-        transition: transform 0.3s;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-      }
-
-      .feature-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-      }
-
-      .feature-icon {
-        font-size: 48px;
-        margin-bottom: 20px;
-      }
-
-      .feature-card h3 {
-        font-size: 24px;
-        margin-bottom: 15px;
-        color: #333;
-      }
-
-      .feature-card p {
-        color: #666;
-      }
-
-      /* How it Works */
-      .how-it-works {
-        padding: 80px 0;
-        background-color: white;
-      }
-
-      .how-it-works h2 {
-        text-align: center;
-        font-size: 36px;
-        margin-bottom: 60px;
-      }
-
-      .steps {
-        display: flex;
-        gap: 40px;
-        justify-content: space-around;
-        flex-wrap: wrap;
-      }
-
-      .step {
-        flex: 1;
-        min-width: 200px;
-        text-align: center;
-      }
-
-      .step-number {
-        width: 60px;
-        height: 60px;
-        background: linear-gradient(135deg, #667eea, #764ba2);
-        color: white;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 24px;
-        font-weight: bold;
-        margin: 0 auto 20px;
-      }
-
-      .step h3 {
-        font-size: 20px;
-        margin-bottom: 10px;
-      }
-
-      .step p {
-        color: #666;
-      }
-
-      /* Footer */
-      footer {
-        background-color: #333;
-        color: white;
-        padding: 40px 0;
-        text-align: center;
-      }
-
-      .footer-content {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 30px;
-        margin-bottom: 30px;
-      }
-
-      .footer-links {
-        display: flex;
-        gap: 30px;
-        list-style: none;
-      }
-
-      .footer-links a {
-        color: white;
-        text-decoration: none;
-        transition: opacity 0.3s;
-      }
-
-      .footer-links a:hover {
-        opacity: 0.8;
-      }
-
-      .copyright {
-        color: #999;
-        font-size: 14px;
-      }
-
-      /* Responsive */
-      @media (max-width: 768px) {
-        .hero h1 {
-          font-size: 36px;
-        }
-
-        .hero p {
-          font-size: 18px;
-        }
-
-        .preview-container {
-          flex-direction: column;
-        }
-
-        .nav-links {
-          display: none;
-        }
-      }
-
-      /* Extension mockup */
-      .extension-mockup {
-        width: 400px;
-        margin: 0 auto;
-        background: #f8fafc;
-        border-radius: 8px;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-        overflow: hidden;
-      }
-
-      .extension-header {
-        background: white;
-        padding: 16px;
-        border-bottom: 1px solid #e2e8f0;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .extension-title {
-        font-size: 20px;
-        font-weight: 600;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .trigger-list {
-        padding: 16px;
-      }
-
-      .trigger-btn {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        border: none;
-        padding: 16px 20px;
-        border-radius: 12px;
-        margin-bottom: 12px;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        cursor: pointer;
-        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-      }
-
-      .trigger-icon {
-        width: 40px;
-        height: 40px;
-        background: rgba(255, 255, 255, 0.2);
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 24px;
-      }
-
-      .trigger-info {
-        text-align: left;
-        flex: 1;
-      }
-
-      .trigger-name {
-        font-size: 16px;
-        font-weight: 600;
-      }
-
-      .trigger-method {
-        font-size: 12px;
-        opacity: 0.9;
-      }
-    </style>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#5a67d8" />
+    <link rel="canonical" href="https://pccassin.github.io/flowtrigger/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Flow Trigger" />
+    <meta property="og:image:alt" content="Flow Trigger Chrome extension: trigger webhooks in one click" />
+    <meta name="twitter:image" content="https://pccassin.github.io/flowtrigger/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flow Trigger","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://pccassin.github.io/flowtrigger/"}</script>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Header -->
     <header>
       <nav class="container">
         <div class="logo">
-          <span>🔄</span>
+          <span aria-hidden="true">🔄</span>
           <span>Flow Trigger</span>
         </div>
         <ul class="nav-links">
@@ -439,6 +54,7 @@
       </nav>
     </header>
 
+    <main id="main">
     <!-- Hero Section -->
     <section class="hero">
       <div class="container">
@@ -448,8 +64,8 @@
           Chrome. Save time, increase productivity.
         </p>
         <div class="cta-buttons">
-          <a href="https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe?hl=en-US&utm_source=ext_sidebar" class="btn btn-primary">
-            <span>🚀</span>
+          <a href="https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe" class="btn btn-primary">
+            <span aria-hidden="true">🚀</span>
             Add to Chrome - it's free
           </a>
           <a href="#features" class="btn btn-secondary"> Learn More </a>
@@ -462,33 +78,33 @@
       <div class="container">
         <div class="preview-container">
           <div class="preview-image">
-            <div class="extension-mockup">
+            <div class="extension-mockup" role="img" aria-label="Flow Trigger popup listing three triggers: Deploy Production (POST), Generate Report (GET) and Send Newsletter (POST)">
               <div class="extension-header">
-                <h2 class="extension-title">Triggers</h2>
-                <span>⚙️</span>
+                <div class="extension-title">Triggers</div>
+                <span aria-hidden="true">⚙️</span>
               </div>
               <div class="trigger-list">
-                <button class="trigger-btn">
-                  <div class="trigger-icon">🚀</div>
+                <div class="trigger-btn">
+                  <div class="trigger-icon" aria-hidden="true">🚀</div>
                   <div class="trigger-info">
                     <div class="trigger-name">Deploy Production</div>
                     <div class="trigger-method">POST</div>
                   </div>
-                </button>
-                <button class="trigger-btn">
-                  <div class="trigger-icon">📊</div>
+                </div>
+                <div class="trigger-btn">
+                  <div class="trigger-icon" aria-hidden="true">📊</div>
                   <div class="trigger-info">
                     <div class="trigger-name">Generate Report</div>
                     <div class="trigger-method">GET</div>
                   </div>
-                </button>
-                <button class="trigger-btn">
-                  <div class="trigger-icon">✉️</div>
+                </div>
+                <div class="trigger-btn">
+                  <div class="trigger-icon" aria-hidden="true">✉️</div>
                   <div class="trigger-info">
                     <div class="trigger-name">Send Newsletter</div>
                     <div class="trigger-method">POST</div>
                   </div>
-                </button>
+                </div>
               </div>
             </div>
           </div>
@@ -514,7 +130,7 @@
         <h2>Why Choose Flow Trigger?</h2>
         <div class="features-grid">
           <div class="feature-card">
-            <div class="feature-icon">⚡</div>
+            <div class="feature-icon" aria-hidden="true">⚡</div>
             <h3>Lightning Fast</h3>
             <p>
               Trigger your workflows instantly without leaving your current tab.
@@ -522,15 +138,16 @@
             </p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">🔐</div>
-            <h3>Secure & Private</h3>
+            <div class="feature-icon" aria-hidden="true">🔐</div>
+            <h3>Private by Design</h3>
             <p>
-              All data is stored locally on your device. We never collect or
-              transmit your personal information.
+              Your triggers are stored in your Chrome profile (and synced by
+              Chrome if you enable sync). We run no servers and collect no
+              analytics.
             </p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">🎨</div>
+            <div class="feature-icon" aria-hidden="true">🎨</div>
             <h3>Customizable</h3>
             <p>
               Add custom icons, organize your workflows, and configure each
@@ -538,7 +155,7 @@
             </p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">🛠️</div>
+            <div class="feature-icon" aria-hidden="true">🛠️</div>
             <h3>Multiple Methods</h3>
             <p>
               Support for GET, POST, PUT, DELETE, and PATCH requests with custom
@@ -546,15 +163,15 @@
             </p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">📡</div>
+            <div class="feature-icon" aria-hidden="true">📡</div>
             <h3>Any Webhook</h3>
-            <p>Works with any webhook URL. Configure once, trigger anytime.</p>
+            <p>Works with n8n, Make, Zapier or any HTTP endpoint. Configure once, trigger anytime.</p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">✨</div>
-            <h3>Beautiful UI</h3>
+            <div class="feature-icon" aria-hidden="true">✨</div>
+            <h3>Clean Interface</h3>
             <p>
-              Modern, intuitive interface that's a pleasure to use every day.
+              A compact popup that lists your triggers and runs them with one click.
             </p>
           </div>
         </div>
@@ -593,24 +210,25 @@
       <div class="container">
         <h2>Ready to Supercharge Your Workflow?</h2>
         <p>
-          Join thousands of users who are saving time every day with Flow
-          Trigger.
+          Run your n8n, Make or Zapier webhooks straight from the Chrome toolbar. Free,
+          no account needed.
         </p>
         <div class="cta-buttons">
-           <a href="https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe?hl=en-US&utm_source=ext_sidebar" class="btn btn-primary">
-            <span>🚀</span>
+           <a href="https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe" class="btn btn-primary">
+            <span aria-hidden="true">🚀</span>
             Add to Chrome - it's free
           </a>
         </div>
       </div>
     </section>
 
+    </main>
     <!-- Footer -->
     <footer id="support">
       <div class="container">
         <div class="footer-content">
           <div class="logo">
-            <span>🔄</span>
+            <span aria-hidden="true">🔄</span>
             <span>Flow Trigger</span>
           </div>
           <ul class="footer-links">
@@ -623,20 +241,9 @@
             </li>
           </ul>
         </div>
-        <p class="copyright">&copy; 2025 Flow Trigger. All rights reserved.</p>
+        <p class="copyright">&copy; 2026 Flow Trigger. All rights reserved.</p>
       </div>
     </footer>
-
-    <script>
-      // Smooth scrolling
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', function (e) {
-          e.preventDefault();
-          document.querySelector(this.getAttribute('href')).scrollIntoView({
-            behavior: 'smooth',
-          });
-        });
-      });
-    </script>
+    <script src="site.js" defer></script>
   </body>
 </html>

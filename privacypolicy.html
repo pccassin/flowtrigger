@@ -3,32 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>n8n Workflow Trigger - Privacy Policy</title>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        line-height: 1.6;
-        color: #333;
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 20px;
-      }
-      h1,
-      h2 {
-        color: #2c3e50;
-      }
-      ul {
-        padding-left: 30px;
-      }
-      .last-updated {
-        font-style: italic;
-        color: #666;
-      }
-    </style>
+    <title>Flow Trigger - Privacy Policy</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
   </head>
-  <body>
+  <body class="policy">
+    <header><nav class="container"><a class="logo" href="./index.html"><span aria-hidden="true">🔄</span><span>Flow Trigger</span></a><ul class="nav-links"><li><a href="./index.html">&larr; Back to home</a></li></ul></nav></header>
+    <main class="container policy-body">
     <h1>Privacy Policy for Flow Trigger</h1>
-    <p class="last-updated">Last updated: 14th May 2025</p>
+    <p class="last-updated">Last updated: 9 December 2026</p>
 
     <h2>1. Introduction</h2>
     <p>
@@ -47,6 +31,12 @@
       <li>HTTP methods (GET, POST, PUT, DELETE, PATCH)</li>
       <li>Request data templates (JSON or field-based)</li>
     </ul>
+    <p>
+      <strong>Webhook URLs often contain secrets</strong> (tokens in the path or
+      query string). They are stored exactly as you enter them, unencrypted by
+      the Extension. Only add URLs you are comfortable keeping in your Chrome
+      profile.
+    </p>
 
     <h2>3. How We Use Your Information</h2>
     <p>All data is used exclusively to:</p>
@@ -58,11 +48,11 @@
 
     <h2>4. Data Storage</h2>
     <ul>
-      <li>All data is stored locally using Chrome's storage API</li>
-      <li>No data is transmitted to our servers</li>
+      <li>All data is stored using Chrome's extension storage API</li>
+      <li>We operate no servers and the Extension sends no data to us</li>
       <li>
-        Data remains on your device and syncs with your Chrome profile if sync
-        is enabled
+        If Chrome Sync is enabled, Chrome may sync this data through your
+        Google account, under Google's own privacy terms
       </li>
     </ul>
 
@@ -81,16 +71,21 @@
     <h2>6. Data Security</h2>
     <p>Your data is protected by:</p>
     <ul>
-      <li>Chrome's built-in security features</li>
-      <li>Local storage encryption provided by your operating system</li>
-      <li>No external data transmission except to your configured webhooks</li>
+      <li>Chrome's extension sandboxing and storage isolation</li>
+      <li>
+        No external data transmission except to the webhooks you configure
+      </li>
     </ul>
+    <p>
+      The Extension does not add its own encryption. Anyone with access to your
+      unlocked browser profile or Google account can read saved webhook URLs.
+    </p>
 
     <h2>7. Data Deletion</h2>
     <p>You can delete your data at any time by:</p>
     <ul>
       <li>Removing individual workflows through the extension interface</li>
-      <li>Uninstalling the extension, which removes all associated data</li>
+      <li>Uninstalling the extension, which removes its local data (synced copies are removed by Chrome Sync)</li>
       <li>Clearing Chrome's extension data through browser settings</li>
     </ul>
 
@@ -117,13 +112,6 @@
       For questions about this privacy policy or the Extension, contact:
       pccassin@gmail.com
     </p>
-
-    <h2>11. Compliance</h2>
-    <p>This Extension complies with:</p>
-    <ul>
-      <li>Chrome Web Store Developer Program Policies</li>
-      <li>General Data Protection Regulation (GDPR) requirements</li>
-      <li>California Consumer Privacy Act (CCPA) requirements</li>
-    </ul>
+      </main>
   </body>
 </html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pccassin.github.io/flowtrigger/sitemap.xml
