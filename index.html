@@ -186,6 +186,11 @@
               the status, the response and what was sent, then copy it all into
               a ticket.
             </p>
+            <p>
+              Not sure what the response means? Chrome's built-in AI can explain
+              it in plain words. It runs on your computer, so nothing is sent
+              anywhere. It needs a recent desktop Chrome on a capable machine.
+            </p>
           </div>
           <div class="report">
             <h3>The server answered with error 404</h3>
@@ -198,6 +203,10 @@
               <dd>404 Not Found</dd>
             </dl>
             <pre>{ "message": "The requested webhook is not registered." }</pre>
+            <figure class="report-ai">
+              <figcaption>Explained by Chrome's AI</figcaption>
+              <p>No webhook is listening at this address, most likely because the workflow isn't active. Activate it in n8n and send again.</p>
+            </figure>
           </div>
         </div>
       </section>
@@ -213,6 +222,18 @@
             <div>
               <dt>GET, POST, PUT, PATCH and DELETE</dt>
               <dd>With a JSON body or simple key and value fields.</dd>
+            </div>
+            <div>
+              <dt>Custom headers</dt>
+              <dd>Add an Authorization header or API key for webhooks that are protected.</dd>
+            </div>
+            <div>
+              <dt>Status on the icon</dt>
+              <dd>Close the popup and the toolbar icon still shows whether a workflow is running, succeeded or failed.</dd>
+            </div>
+            <div>
+              <dt>Keyboard shortcuts</dt>
+              <dd>Alt+Shift+F opens it, then 1 to 9 runs a trigger or a workflow.</dd>
             </div>
             <div>
               <dt>Hold to send a DELETE</dt>
@@ -231,7 +252,7 @@
             </div>
             <div>
               <dt>Light and dark</dt>
-              <dd>It follows your system theme, and works with the keyboard.</dd>
+              <dd>It follows your system theme.</dd>
             </div>
           </dl>
         </div>

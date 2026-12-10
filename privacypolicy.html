@@ -17,7 +17,7 @@
     </header>
     <main class="container policy-body">
       <h1>Privacy Policy for Flow Trigger</h1>
-      <p class="last-updated">Last updated: 9 December 2026</p>
+      <p class="last-updated">Last updated: 10 December 2026</p>
 
       <h2>1. Introduction</h2>
       <p>
@@ -28,15 +28,15 @@
       <h2>2. Information the Extension stores</h2>
       <p>Everything below stays on your device, in Chrome's extension storage:</p>
       <ul>
-        <li>Your triggers: names, emoji icons, webhook URLs, HTTP methods and request data</li>
+        <li>Your triggers: names, emoji icons, webhook URLs, HTTP methods, request headers and request data</li>
         <li>Your workflows: names, the triggers in each one and how they run</li>
         <li>A count of successful requests and which in-app celebrations you have already seen</li>
       </ul>
       <p>
-        <strong>Webhook URLs often contain secrets</strong> (tokens in the path
-        or query string). They are stored exactly as you enter them, unencrypted
-        by the Extension. Only add URLs you are comfortable keeping in your
-        Chrome profile.
+        <strong>Webhook URLs and headers often contain secrets</strong> (tokens
+        in the URL, or an Authorization header). They are stored exactly as you
+        enter them, unencrypted by the Extension. Only add what you are
+        comfortable keeping in your Chrome profile.
       </p>
       <p>
         To show you the progress of a workflow and why a step failed, the
@@ -53,6 +53,12 @@
         <li>Show your saved triggers and workflows</li>
         <li>Send requests to the URLs you specify, when you ask for it</li>
         <li>Show you the result of those requests</li>
+        <li>
+          Explain a failed request, only if you click "Explain with Chrome's AI":
+          the URL, what was sent and the server's response are given to the AI
+          model built into Chrome, which runs on your device. Your request
+          headers are not included
+        </li>
       </ul>
 
       <h2>4. Data sharing</h2>

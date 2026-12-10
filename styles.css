@@ -511,6 +511,21 @@ pre {
   color: var(--ink-2);
 }
 
+.report-ai {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.report-ai figcaption {
+  font-weight: 650;
+}
+
+.report .report-ai p {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
 /* Features: a ruled list, not cards */
 .facts {
   display: grid;
