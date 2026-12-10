@@ -8,110 +8,92 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
   </head>
-  <body class="policy">
-    <header><nav class="container"><a class="logo" href="./index.html"><span aria-hidden="true">🔄</span><span>Flow Trigger</span></a><ul class="nav-links"><li><a href="./index.html">&larr; Back to home</a></li></ul></nav></header>
+  <body>
+    <header>
+      <nav class="container" aria-label="Main">
+        <a class="logo" href="./index.html"><img src="favicon.svg" alt="" width="28" height="28" /><span>Flow Trigger</span></a>
+        <ul class="nav-links"><li><a href="./index.html">Back to home</a></li></ul>
+      </nav>
+    </header>
     <main class="container policy-body">
-    <h1>Privacy Policy for Flow Trigger</h1>
-    <p class="last-updated">Last updated: 9 December 2026</p>
+      <h1>Privacy Policy for Flow Trigger</h1>
+      <p class="last-updated">Last updated: 9 December 2026</p>
 
-    <h2>1. Introduction</h2>
-    <p>
-      This privacy policy explains how Flow Trigger ("the Extension") collects,
-      uses, and protects your information.
-    </p>
+      <h2>1. Introduction</h2>
+      <p>
+        This privacy policy explains what information Flow Trigger ("the
+        Extension") stores and what it does with it.
+      </p>
 
-    <h2>2. Information We Collect</h2>
-    <p>
-      The Extension collects and stores the following data locally on your
-      device:
-    </p>
-    <ul>
-      <li>Workflow configurations (names, icons/emojis)</li>
-      <li>Webhook URLs</li>
-      <li>HTTP methods (GET, POST, PUT, DELETE, PATCH)</li>
-      <li>Request data templates (JSON or field-based)</li>
-    </ul>
-    <p>
-      <strong>Webhook URLs often contain secrets</strong> (tokens in the path or
-      query string). They are stored exactly as you enter them, unencrypted by
-      the Extension. Only add URLs you are comfortable keeping in your Chrome
-      profile.
-    </p>
+      <h2>2. Information the Extension stores</h2>
+      <p>Everything below stays on your device, in Chrome's extension storage:</p>
+      <ul>
+        <li>Your triggers: names, emoji icons, webhook URLs, HTTP methods and request data</li>
+        <li>Your workflows: names, the triggers in each one and how they run</li>
+        <li>A count of successful requests and which in-app celebrations you have already seen</li>
+      </ul>
+      <p>
+        <strong>Webhook URLs often contain secrets</strong> (tokens in the path
+        or query string). They are stored exactly as you enter them, unencrypted
+        by the Extension. Only add URLs you are comfortable keeping in your
+        Chrome profile.
+      </p>
+      <p>
+        To show you the progress of a workflow and why a step failed, the
+        Extension also keeps recent run results in temporary session storage.
+        For a failed request this includes the URL, up to 2,000 characters of
+        what was sent and up to 2,000 characters of the server's response, which
+        may contain sensitive data. Session storage is cleared when you close
+        the browser.
+      </p>
 
-    <h2>3. How We Use Your Information</h2>
-    <p>All data is used exclusively to:</p>
-    <ul>
-      <li>Store your workflow configurations</li>
-      <li>Execute webhook requests to your specified URLs</li>
-      <li>Display your saved workflows in the extension interface</li>
-    </ul>
+      <h2>3. How the information is used</h2>
+      <p>It is used only to:</p>
+      <ul>
+        <li>Show your saved triggers and workflows</li>
+        <li>Send requests to the URLs you specify, when you ask for it</li>
+        <li>Show you the result of those requests</li>
+      </ul>
 
-    <h2>4. Data Storage</h2>
-    <ul>
-      <li>All data is stored using Chrome's extension storage API</li>
-      <li>We operate no servers and the Extension sends no data to us</li>
-      <li>
-        If Chrome Sync is enabled, Chrome may sync this data through your
-        Google account, under Google's own privacy terms
-      </li>
-    </ul>
+      <h2>4. Data sharing</h2>
+      <ul>
+        <li>We operate no servers and the Extension sends no data to us</li>
+        <li>We do not collect analytics, and we do not share or sell your data</li>
+        <li>The only external communication is with the webhook URLs you configure, sent directly from your browser</li>
+        <li>The Extension does not sync your data between devices</li>
+      </ul>
 
-    <h2>5. Data Sharing</h2>
-    <ul>
-      <li>We do not share, sell, or transmit your data to third parties</li>
-      <li>
-        The only external communication is with the webhook URLs you configure
-      </li>
-      <li>
-        Webhook requests are made directly from your browser to your specified
-        endpoints
-      </li>
-    </ul>
+      <h2>5. Data security</h2>
+      <p>
+        Your data is protected by Chrome's extension sandboxing and storage
+        isolation. The Extension does not add its own encryption, so anyone with
+        access to your unlocked browser profile can read saved webhook URLs.
+      </p>
 
-    <h2>6. Data Security</h2>
-    <p>Your data is protected by:</p>
-    <ul>
-      <li>Chrome's extension sandboxing and storage isolation</li>
-      <li>
-        No external data transmission except to the webhooks you configure
-      </li>
-    </ul>
-    <p>
-      The Extension does not add its own encryption. Anyone with access to your
-      unlocked browser profile or Google account can read saved webhook URLs.
-    </p>
+      <h2>6. Data deletion</h2>
+      <p>You can delete your data at any time by:</p>
+      <ul>
+        <li>Removing individual triggers and workflows in the Extension</li>
+        <li>Uninstalling the Extension, which removes all of its data</li>
+      </ul>
 
-    <h2>7. Data Deletion</h2>
-    <p>You can delete your data at any time by:</p>
-    <ul>
-      <li>Removing individual workflows through the extension interface</li>
-      <li>Uninstalling the extension, which removes its local data (synced copies are removed by Chrome Sync)</li>
-      <li>Clearing Chrome's extension data through browser settings</li>
-    </ul>
+      <h2>7. Permissions</h2>
+      <ul>
+        <li><strong>storage</strong>: to save your triggers, workflows and recent run results</li>
+        <li><strong>Access to all sites (&lt;all_urls&gt;)</strong>: to send requests to any webhook URL you configure. The Extension does not read the pages you visit.</li>
+      </ul>
 
-    <h2>8. Permissions</h2>
-    <p>The Extension requires the following permissions:</p>
-    <ul>
-      <li>
-        <strong>storage</strong>: To save your workflow configurations locally
-      </li>
-      <li>
-        <strong>host_permissions (&lt;all_urls&gt;)</strong>: To send requests
-        to any webhook URL you configure
-      </li>
-    </ul>
+      <h2>8. Changes to this policy</h2>
+      <p>
+        We may update this privacy policy from time to time. Changes will be
+        reflected in the "Last updated" date.
+      </p>
 
-    <h2>9. Changes to This Policy</h2>
-    <p>
-      We may update this privacy policy periodically. Any changes will be
-      reflected with an updated "Last updated" date.
-    </p>
-
-    <h2>10. Contact</h2>
-    <p>
-      For questions about this privacy policy or the Extension, contact:
-      pccassin@gmail.com
-    </p>
-      </main>
+      <h2>9. Contact</h2>
+      <p>
+        For questions about this privacy policy or the Extension, contact
+        <a href="mailto:pccassin@gmail.com">pccassin@gmail.com</a>.
+      </p>
+    </main>
   </body>
 </html>
