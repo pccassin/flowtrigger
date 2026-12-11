@@ -210,7 +210,20 @@ nav {
 
 /* Hero */
 .hero {
+  position: relative;
+  isolation: isolate;
   padding: 72px 0 96px;
+}
+
+/* Dot grid behind the hero; site.js sends a wave through it on each trigger. */
+.hero-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 70%, transparent);
 }
 
 .hero-grid {
