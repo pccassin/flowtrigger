@@ -3,42 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Flow Trigger - One-Click Workflow Automation</title>
+    <title>Flow Trigger - Run webhooks from your Chrome toolbar</title>
     <meta
       name="description"
-      content="Run webhook workflows from the Chrome toolbar. Save a trigger once, press it whenever you need it."
+      content="Run one webhook or a whole sequence from the Chrome toolbar. Save a trigger once, press it whenever you need it."
     />
-    <meta
-      property="og:title"
-      content="Flow Trigger - One-Click Workflow Automation"
-    />
+    <meta property="og:title" content="Flow Trigger - Run webhooks from your Chrome toolbar" />
     <meta
       property="og:description"
-      content="Run webhook workflows from the Chrome toolbar. Save a trigger once, press it whenever you need it."
+      content="Run one webhook or a whole sequence from the Chrome toolbar. Save a trigger once, press it whenever you need it."
     />
-    <meta
-      property="og:image"
-      content="https://pccassin.github.io/flowtrigger/og-image.png"
-    />
+    <meta property="og:image" content="https://pccassin.github.io/flowtrigger/og-image.png" />
+    <meta property="og:image:alt" content="The Flow Trigger popup, listing workflows and webhook triggers" />
     <meta property="og:url" content="https://pccassin.github.io/flowtrigger/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Flow Trigger" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://pccassin.github.io/flowtrigger/og-image.png" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"
     />
-    <meta name="theme-color" content="#5a67d8" />
+    <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://pccassin.github.io/flowtrigger/" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Flow Trigger" />
-    <meta
-      property="og:image:alt"
-      content="Flow Trigger Chrome extension: trigger webhooks in one click"
-    />
-    <meta
-      name="twitter:image"
-      content="https://pccassin.github.io/flowtrigger/og-image.png"
-    />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -59,200 +48,254 @@
     <header>
       <nav class="container" aria-label="Main">
         <a class="logo" href="#main">
-          <span aria-hidden="true">🔄</span>
+          <img src="favicon.svg" alt="" width="28" height="28" />
           <span>Flow Trigger</span>
         </a>
         <ul class="nav-links">
-          <li><a href="#features">Features</a></li>
+          <li><a href="#workflows">Workflows</a></li>
+          <li><a href="#errors">Errors</a></li>
           <li><a href="#how-it-works">How it works</a></li>
           <li><a href="#download">Download</a></li>
-          <li><a href="#support">Support</a></li>
         </ul>
       </nav>
     </header>
 
     <main id="main">
-      <!-- Hero: thesis + live demo -->
-      <section class="hero hero--split">
+      <section class="hero">
         <div class="container hero-grid">
           <div>
             <h1>Trigger workflows in one click</h1>
-            <p>
+            <p class="lead">
               Skip the dashboard. Save a webhook once, then run it from the
               Chrome toolbar while you stay on the tab you're on.
             </p>
             <div class="cta-buttons">
-              <a
-                href="https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe"
-                class="btn btn-primary"
-              >
-                <span aria-hidden="true">🚀</span>
-                Add to Chrome, it's free
-              </a>
-              <a href="#features" class="btn btn-secondary">See what it does</a>
+              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe">Add to Chrome, it's free</a>
+              <a class="btn btn-secondary" href="#workflows">See what's new</a>
             </div>
           </div>
 
-          <div class="demo">
-            <div class="extension-mockup">
-              <div class="extension-header">
-                <div class="extension-title">Triggers</div>
-                <span aria-hidden="true">⚙️</span>
+          <div>
+            <div class="popup">
+              <div class="popup-head">Flow Trigger</div>
+              <div class="popup-group">
+                <p class="popup-label">Workflows</p>
+                <button class="row" type="button" data-flow="Release routine">
+                  <span class="row-icon" aria-hidden="true">⛓️</span>
+                  <span>
+                    <span class="row-name">Release routine</span>
+                    <span class="row-sub">Sequential · 3 steps</span>
+                    <span class="segments" aria-hidden="true"><i></i><i></i><i></i></span>
+                  </span>
+                  <span class="row-state" aria-hidden="true">▷</span>
+                </button>
               </div>
-              <div class="trigger-list">
-                <button class="trigger-btn" type="button" data-demo="Deploy Production|POST">
-                  <span class="trigger-icon" aria-hidden="true">🚀</span>
-                  <span class="trigger-info">
-                    <span class="trigger-name">Deploy Production</span><br />
-                    <span class="trigger-method">POST</span>
-                  </span>
-                </button>
-                <button class="trigger-btn" type="button" data-demo="Generate Report|GET">
-                  <span class="trigger-icon" aria-hidden="true">📊</span>
-                  <span class="trigger-info">
-                    <span class="trigger-name">Generate Report</span><br />
-                    <span class="trigger-method">GET</span>
-                  </span>
-                </button>
-                <button class="trigger-btn" type="button" data-demo="Send Newsletter|POST">
-                  <span class="trigger-icon" aria-hidden="true">✉️</span>
-                  <span class="trigger-info">
-                    <span class="trigger-name">Send Newsletter</span><br />
-                    <span class="trigger-method">POST</span>
-                  </span>
-                </button>
+              <p class="popup-label">Triggers</p>
+              <button class="row" type="button" data-trigger="Deploy production" data-result="200 OK">
+                <span class="row-icon" aria-hidden="true">🚀</span>
+                <span>
+                  <span class="row-name">Deploy production</span>
+                  <span class="row-sub"><span class="method">POST</span>hooks.example.com</span>
+                </span>
+                <span class="row-state" aria-hidden="true">▷</span>
+              </button>
+              <button class="row" type="button" data-trigger="Send weekly report" data-result="200 OK">
+                <span class="row-icon" aria-hidden="true">📊</span>
+                <span>
+                  <span class="row-name">Send weekly report</span>
+                  <span class="row-sub"><span class="method method-get">GET</span>hooks.example.com</span>
+                </span>
+                <span class="row-state" aria-hidden="true">▷</span>
+              </button>
+              <button class="row" type="button" data-trigger="Sync CRM" data-result="500 Server Error">
+                <span class="row-icon" aria-hidden="true">🔄</span>
+                <span>
+                  <span class="row-name">Sync CRM</span>
+                  <span class="row-sub"><span class="method method-put">PUT</span>hooks.example.com</span>
+                </span>
+                <span class="row-state" aria-hidden="true">▷</span>
+              </button>
+              <button class="row row-hold" type="button" data-hold="Purge cache">
+                <span class="row-icon" aria-hidden="true">🗄️</span>
+                <span>
+                  <span class="row-name">Purge cache</span>
+                  <span class="row-sub"><span class="method method-delete">DELETE</span>Hold to send</span>
+                </span>
+                <span class="row-state" aria-hidden="true">▷</span>
+              </button>
+              <div class="popup-status">
+                <span id="demo-status" role="status">Press a trigger to try it.</span>
+                <button class="link-btn hidden" type="button" id="demo-more" aria-expanded="false" aria-controls="demo-detail">Details</button>
+              </div>
+              <div class="popup-detail hidden" id="demo-detail">
+                <strong>The server answered with error 500</strong>
+                <pre>{ "message": "Error in workflow",
+  "node": "HubSpot",
+  "description": "The API key has expired" }</pre>
               </div>
             </div>
-            <p class="demo-status" role="status" aria-live="polite">
-              Try it: press a trigger. This is a demo, nothing is sent.
+            <p class="demo-note">A demo: nothing is sent. Try Sync CRM, or hold Purge cache.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="workflows">
+        <div class="container split">
+          <div>
+            <h2>One button, several webhooks</h2>
+            <p>
+              Chain your saved triggers into a workflow. Run them one after the
+              other, and stop at the first failure if that is what you need. Or
+              send them all at once.
+            </p>
+            <p>
+              A workflow keeps running after you close the popup. Open it again
+              to see how far it got.
             </p>
           </div>
-        </div>
-      </section>
-
-      <!-- Thesis, in plain words -->
-      <section class="section section--white">
-        <div class="container statement rv">
-          <h2>Your workflows are already built. Run them faster.</h2>
-          <p>
-            Opening a dashboard, logging in and hunting for the right workflow
-            takes longer than the workflow itself.
-          </p>
-          <p>
-            Save each one as a trigger with its own name and icon. Deploy a
-            build, refresh a report or send a newsletter, each from a single
-            button.
-          </p>
-        </div>
-      </section>
-
-      <!-- Features -->
-      <section class="section" id="features">
-        <div class="container">
-          <h2 class="rv">What you get</h2>
-          <div class="features-grid">
-            <div class="feature-card rv">
-              <div class="feature-icon" aria-hidden="true">⚡</div>
-              <h3>Runs from the popup</h3>
-              <p>
-                Press a trigger and carry on. You never leave the page you are
-                working on.
-              </p>
+          <div class="timelines">
+            <div class="timeline">
+              <h3>Sequential</h3>
+              <p>Each step waits for the one before it.</p>
+              <ol class="track track-seq">
+                <li>Build</li>
+                <li>Deploy</li>
+                <li>Notify</li>
+              </ol>
             </div>
-            <div class="feature-card rv">
-              <div class="feature-icon" aria-hidden="true">🔐</div>
-              <h3>No servers on our side</h3>
-              <p>
-                Triggers live in your Chrome profile, and requests go only to
-                the URLs you add. Details are in the
-                <a href="./privacypolicy.html">privacy policy</a>.
-              </p>
-            </div>
-            <div class="feature-card rv">
-              <div class="feature-icon" aria-hidden="true">🎨</div>
-              <h3>Yours to arrange</h3>
-              <p>
-                Give each trigger a name and an emoji icon, then set its URL,
-                method and payload.
-              </p>
-            </div>
-            <div class="feature-card rv">
-              <div class="feature-icon" aria-hidden="true">🛠️</div>
-              <h3>Every HTTP method</h3>
-              <p>
-                GET, POST, PUT, PATCH or DELETE, with a JSON or field-based
-                body.
-              </p>
-            </div>
-            <div class="feature-card rv">
-              <div class="feature-icon" aria-hidden="true">📡</div>
-              <h3>Any webhook</h3>
-              <p>
-                Paste a URL from any tool that offers a webhook. Set it up once,
-                then just press.
-              </p>
+            <div class="timeline">
+              <h3>Parallel</h3>
+              <p>Every step starts at the same time.</p>
+              <ul class="track">
+                <li>Report</li>
+                <li>Backup</li>
+                <li>Sync</li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- How it works -->
-      <section class="section section--white" id="how-it-works">
+      <section class="section" id="errors">
+        <div class="container split">
+          <div>
+            <h2>When it fails, see why</h2>
+            <p>
+              Flow Trigger tells apart a server that answered with an error
+              from a request that never got through. Open the details to read
+              the status, the response and what was sent, then copy it all into
+              a ticket.
+            </p>
+            <p>
+              Not sure what the response means? Chrome's built-in AI can explain
+              it in plain words. It runs on your computer, so nothing is sent
+              anywhere. It needs a recent desktop Chrome on a capable machine.
+            </p>
+          </div>
+          <div class="report">
+            <h3>The server answered with error 404</h3>
+            <dl>
+              <dt>Trigger</dt>
+              <dd>Build staging</dd>
+              <dt>Request</dt>
+              <dd>POST https://hooks.example.com/webhook/build</dd>
+              <dt>Status</dt>
+              <dd>404 Not Found</dd>
+            </dl>
+            <pre>{ "message": "The requested webhook is not registered." }</pre>
+            <figure class="report-ai">
+              <figcaption>Explained by Chrome's AI</figcaption>
+              <p>No webhook is listening at this address, most likely because it hasn't been turned on. Check the URL, turn the webhook on in the service that receives it and send again.</p>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
         <div class="container">
-          <h2 class="rv">How it works</h2>
-          <div class="steps">
-            <div class="step rv">
-              <div class="step-number">1</div>
+          <h2>The rest of what you get</h2>
+          <dl class="facts">
+            <div>
+              <dt>Any webhook</dt>
+              <dd>Paste a URL from Zapier, Make, n8n, your own API or anything else that accepts a webhook.</dd>
+            </div>
+            <div>
+              <dt>GET, POST, PUT, PATCH and DELETE</dt>
+              <dd>With a JSON body or simple key and value fields.</dd>
+            </div>
+            <div>
+              <dt>Custom headers</dt>
+              <dd>Add an Authorization header or API key for webhooks that are protected.</dd>
+            </div>
+            <div>
+              <dt>Status on the icon</dt>
+              <dd>Close the popup and the toolbar icon still shows whether a workflow is running, succeeded or failed.</dd>
+            </div>
+            <div>
+              <dt>Keyboard shortcuts</dt>
+              <dd>Alt+Shift+F opens it, then 1 to 9 runs a trigger or a workflow.</dd>
+            </div>
+            <div>
+              <dt>Hold to send a DELETE</dt>
+              <dd>Destructive requests need a press and hold, so a stray click does nothing.</dd>
+            </div>
+            <div>
+              <dt>No servers on our side</dt>
+              <dd>
+                Triggers stay in your browser, and requests go only to the URLs
+                you add. See the <a href="./privacypolicy.html">privacy policy</a>.
+              </dd>
+            </div>
+            <div>
+              <dt>Yours to arrange</dt>
+              <dd>Give each trigger a name and an emoji, and set the order of the steps in a workflow.</dd>
+            </div>
+            <div>
+              <dt>Light and dark</dt>
+              <dd>It follows your system theme.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <h2>How it works</h2>
+          <ol class="steps">
+            <li>
               <h3>Install the extension</h3>
               <p>Get it from the Chrome Web Store.</p>
-            </div>
-            <div class="step rv">
-              <div class="step-number">2</div>
+            </li>
+            <li>
               <h3>Add your triggers</h3>
               <p>Paste a webhook URL, pick a method, add a name and icon.</p>
-            </div>
-            <div class="step rv">
-              <div class="step-number">3</div>
+            </li>
+            <li>
               <h3>Press a button</h3>
               <p>Open the popup and press the trigger. Your workflow starts.</p>
-            </div>
-          </div>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <!-- Closing -->
-      <section class="hero" id="download">
-        <div class="container rv">
+      <section class="section closing" id="download">
+        <div class="container">
           <h2>Stop opening dashboards. Run the workflow.</h2>
           <p>Free on the Chrome Web Store.</p>
           <div class="cta-buttons">
-            <a
-              href="https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe"
-              class="btn btn-primary"
-            >
-              <span aria-hidden="true">🚀</span>
-              Add to Chrome, it's free
-            </a>
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/flow-trigger/ejbgmeaphiabkapanecnhnemdhjlegfe">Add to Chrome, it's free</a>
           </div>
         </div>
       </section>
     </main>
 
     <footer id="support">
-      <div class="container">
-        <div class="footer-content">
-          <div class="logo">
-            <span aria-hidden="true">🔄</span>
-            <span>Flow Trigger</span>
-          </div>
-          <ul class="footer-links">
-            <li><a href="./privacypolicy.html">Privacy policy</a></li>
-            <li>
-              <a href="mailto:pccassin@gmail.com">pccassin@gmail.com</a>
-            </li>
-          </ul>
-        </div>
-        <p class="copyright">&copy; 2026 Flow Trigger. All rights reserved.</p>
+      <div class="container footer-content">
+        <p>&copy; 2026 Flow Trigger</p>
+        <ul class="footer-links">
+          <li><a href="./privacypolicy.html">Privacy policy</a></li>
+          <li><a href="mailto:pccassin@gmail.com">pccassin@gmail.com</a></li>
+        </ul>
       </div>
     </footer>
   </body>
