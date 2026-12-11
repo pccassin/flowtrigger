@@ -31,6 +31,112 @@
     document.querySelectorAll('.timelines, .report').forEach((el) => seen.observe(el));
   }
 
+  // Hero background: a dot grid, and a wave from wherever something is "fired".
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const GAP = 24;
+    const LIFE = 2.2; // seconds a wave lasts
+    const SPEED = 320; // pixels per second
+    const canvas = document.createElement('canvas');
+    canvas.className = 'hero-waves';
+    canvas.setAttribute('aria-hidden', 'true');
+    hero.prepend(canvas);
+    const ctx = canvas.getContext('2d');
+    let waves = [];
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let visible = true;
+
+    const dot = (x, y, r) => {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    };
+
+    function draw(ms) {
+      const now = ms / 1000;
+      const style = getComputedStyle(root); // follows light and dark
+      const ink = style.getPropertyValue('--ink');
+      const ok = style.getPropertyValue('--ok');
+      waves = waves.filter((w) => now - w.born < LIFE);
+      ctx.clearRect(0, 0, width, height);
+      for (let x = GAP / 2; x < width; x += GAP) {
+        for (let y = GAP / 2; y < height; y += GAP) {
+          let power = 0;
+          let dx = 0;
+          let dy = 0;
+          for (const w of waves) {
+            const age = Math.max(0, now - w.born);
+            const distance = Math.hypot(x - w.x, y - w.y) || 1;
+            const k = Math.max(0, 1 - Math.abs(distance - age * SPEED) / 40) * (1 - age / LIFE);
+            power = Math.max(power, k);
+            dx += ((x - w.x) / distance) * k * 7;
+            dy += ((y - w.y) / distance) * k * 7;
+          }
+          ctx.fillStyle = power > 0.2 ? ok : ink;
+          ctx.globalAlpha = 0.13 + power * 0.65;
+          dot(x + dx, y + dy, 1.2 + power * 1.8);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // animate only while a wave is travelling; a still grid costs nothing
+    function loop(ms) {
+      draw(ms);
+      frame = visible && waves.length ? requestAnimationFrame(loop) : 0;
+    }
+
+    function wake() {
+      if (visible && !frame) frame = requestAnimationFrame(loop);
+    }
+
+    function fire(x, y) {
+      waves.push({ x, y, born: performance.now() / 1000 });
+      wake();
+    }
+
+    function resize() {
+      const ratio = window.devicePixelRatio || 1;
+      width = hero.clientWidth;
+      height = hero.clientHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      draw(performance.now());
+    }
+
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(hero);
+    else resize();
+
+    // the grid is not redrawn while idle, so repaint when the colour scheme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', resize);
+
+    // reduced motion keeps the still dots only
+    if (!reduced) {
+      hero.addEventListener('click', (e) => {
+        const area = hero.getBoundingClientRect();
+        // keyboard clicks have no pointer position, so start at the control
+        const box = e.target.getBoundingClientRect();
+        const x = (e.detail ? e.clientX : box.left + box.width / 2) - area.left;
+        const y = (e.detail ? e.clientY : box.top + box.height / 2) - area.top;
+        fire(x, y);
+      });
+      // stop drawing while the hero is off screen
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          if (waves.length) wake();
+        }).observe(hero);
+      }
+      // an occasional wave on its own, so the effect shows without a click
+      setInterval(() => {
+        if (visible && !document.hidden) fire(width * (0.1 + Math.random() * 0.8), height * (0.1 + Math.random() * 0.7));
+      }, 4000);
+    }
+  }
+
   // Demo of the popup. No network request is made.
   const popup = document.querySelector('.popup');
   if (!popup) return;
